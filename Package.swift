@@ -1,4 +1,4 @@
-// swift-tools-version: 5.6
+// swift-tools-version: 6.0
 /*
  * Copyright (c) Meta Platforms, Inc. and affiliates.
  *
@@ -41,8 +41,8 @@ let package = Package(
       targets: ["LexicalMarkdown"]),
   ],
   dependencies: [
-    .package(url: "https://github.com/scinfu/SwiftSoup.git", from: "2.6.0"),
-    .package(url: "https://github.com/apple/swift-markdown.git", branch: "main"),
+    .package(url: "https://github.com/scinfu/SwiftSoup.git", from: "2.7.0"),
+    .package(url: "https://github.com/swiftlang/swift-markdown.git", from: "0.7.0"),
   ],
   targets: [
     .target(

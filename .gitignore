@@ -1,11 +1,26 @@
+# macOS
 .DS_Store
+
+# Xcode
 /.build
 /Packages
 /*.xcodeproj
 xcuserdata/
 DerivedData/
+*.xcworkspace
+!*.xcworkspace/contents.xcworkspacedata
+*.xcuserstate
+*.xcscmblueprint
+
+# Swift Package Manager
 .swiftpm/config/registries.json
 .swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata
+.swiftpm/xcode/xcuserdata
+Package.resolved
+
+# Credentials
 .netrc
+
+# Build artifacts
 fundamental_test
 test_runner
