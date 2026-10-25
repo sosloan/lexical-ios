@@ -264,7 +264,7 @@ open class Node: Codable {
     }
 
     let bSet = Set(b)
-    for (index, _) in a.enumerated() {
+    for index in 0..<a.count {
       let ancestor = a[index]
       if bSet.contains(ancestor) {
         return ancestor
