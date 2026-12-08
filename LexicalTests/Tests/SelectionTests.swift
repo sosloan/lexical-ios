@@ -5,21 +5,18 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+@testable import Lexical
 import XCTest
 
-@testable import Lexical
-
-class SelectionTests: XCTestCase {
+final class SelectionTests: XCTestCase {
 
   var view: LexicalView?
   var editor: Editor {
-    get {
-      guard let editor = view?.editor else {
-        XCTFail("Editor unexpectedly nil")
-        fatalError()
-      }
-      return editor
+    guard let editor = view?.editor else {
+      XCTFail("Editor unexpectedly nil")
+      fatalError()
     }
+    return editor
   }
 
   override func setUp() {
@@ -530,7 +527,7 @@ class SelectionTests: XCTestCase {
       try selection.insertText("replacement text")
       var nodes = try selection.getNodes()
 
-      if nodes.count == 0 {
+      if nodes.isEmpty {
         XCTFail("No nodes")
       }
 
@@ -545,7 +542,7 @@ class SelectionTests: XCTestCase {
       try selection.insertText(" Hello world")
       nodes = try selection.getNodes()
 
-      if nodes.count == 0 {
+      if nodes.isEmpty {
         XCTFail("No nodes")
       }
 
@@ -638,7 +635,7 @@ class SelectionTests: XCTestCase {
       try selection.insertText("")
       let nodes = try selection.getNodes()
 
-      if nodes.count == 0 {
+      if nodes.isEmpty {
         XCTFail("No nodes")
       }
 

@@ -6,17 +6,14 @@
  */
 
 import Foundation
+@testable import Lexical
 import XCTest
 
-@testable import Lexical
-
-class UnknownNodeTests: XCTestCase {
+final class UnknownNodeTests: XCTestCase {
 
   var textView: TextView?
   var editor: Editor? {
-    get {
-      return textView?.editor
-    }
+    return textView?.editor
   }
 
   override func setUp() {

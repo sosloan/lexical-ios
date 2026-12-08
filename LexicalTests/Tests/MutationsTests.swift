@@ -5,11 +5,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+@testable import Lexical
 import XCTest
 
-@testable import Lexical
-
-class MutationsTests: XCTestCase {
+final class MutationsTests: XCTestCase {
 
   func testMutationIsControlledWhenDeletingAcrossNodes() throws {
     let view = LexicalView(editorConfig: EditorConfig(theme: Theme(), plugins: []), featureFlags: FeatureFlags())

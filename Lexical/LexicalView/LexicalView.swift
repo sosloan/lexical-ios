@@ -18,17 +18,19 @@ public protocol LexicalViewDelegate: NSObjectProtocol {
   func textViewDidBeginEditing(textView: LexicalView)
   func textViewDidEndEditing(textView: LexicalView)
   func textViewShouldChangeText(_ textView: LexicalView, range: NSRange, replacementText text: String) -> Bool
+  @available(iOS, deprecated: 17.0, message: "Use textView(_:primaryActionFor:defaultAction:) with UITextItem instead")
   func textView(_ textView: LexicalView, shouldInteractWith URL: URL, in selection: RangeSelection?, interaction: UITextItemInteraction) -> Bool
   func didReceiveAPIResponse(_ response: Data) // New method for handling API responses
 }
 
 public extension LexicalViewDelegate {
+  @available(iOS, deprecated: 17.0, message: "Use textView(_:primaryActionFor:defaultAction:) with UITextItem instead")
   func textView(_ textView: LexicalView, shouldInteractWith URL: URL, in selection: RangeSelection?, interaction: UITextItemInteraction) -> Bool {
     return true
   }
 }
 
-@objc public class LexicalPlaceholderText: NSObject {
+@objc public final class LexicalPlaceholderText: NSObject {
   public var text: String
   public var font: UIFont
   public var color: UIColor
@@ -47,7 +49,7 @@ public extension LexicalViewDelegate {
 /// In order to avoid the possibility of accidentally using UITextView methods that Lexical does not expect, we've
 /// encapsulated our UITextView subclass as a private property of LexicalView. The aim is to consider the UITextView
 /// as below the abstraction level for developers using Lexical.
-@objc public class LexicalView: UIView, Frontend {
+@objc public final class LexicalView: UIView, Frontend {
   var textLayoutWidth: CGFloat {
     return max(textView.bounds.width - textView.textContainerInset.left - textView.textContainerInset.right - 2 * textView.textContainer.lineFragmentPadding, 0)
   }
@@ -266,31 +268,23 @@ public extension LexicalViewDelegate {
   /// This needs a refactor. Probably this method should be deleted entirely (and the recommended approach for working with
   /// selections should be to go through the Lexical EditorState selection), unless a justification for its usefulness can be discovered.
   public var selectedTextRange: UITextRange? {
-    get {
-      textView.selectedTextRange
-    }
+    textView.selectedTextRange
   }
 
   /// Returns the attributed string fetched from the underlying text view's text storage.
   public var attributedText: NSAttributedString {
-    get {
-      textView.attributedText
-    }
+    textView.attributedText
   }
 
   /// Returns the Lexical ``Editor`` owned by this LexicalView.
   ///
   /// This is the primary entry point for working with Lexical.
   @objc public var editor: Editor {
-    get {
-      textView.editor
-    }
+    textView.editor
   }
 
   public var text: String {
-    get {
-      textView.text
-    }
+    textView.text
   }
 
   /// A proxy for the underlying `UITextView`'s `isScrollEnabled` property.
@@ -319,32 +313,24 @@ public extension LexicalViewDelegate {
   ///
   /// Marked Text corresponds to Lexical's `composition`.
   public var markedTextRange: UITextRange? {
-    get {
-      textView.markedTextRange
-    }
+    textView.markedTextRange
   }
 
   /// Returns the current text input mode from the underlying UITextView.
   ///
   /// This can be used to access the input language.
   public var textViewInputMode: UITextInputMode? {
-    get {
-      textView.textInputMode
-    }
+    textView.textInputMode
   }
 
   /// A convenience method for working out if there is any text in the text view.
   public var isTextViewEmpty: Bool {
-    get {
-      textView.text.lengthAsNSString() == 0
-    }
+    textView.text.lengthAsNSString() == 0
   }
 
   /// A proxy for the underlying UITextView's `isFirstResponder` method
   public var textViewIsFirstResponder: Bool {
-    get {
-      textView.isFirstResponder
-    }
+    textView.isFirstResponder
   }
 
   /// A proxy for the underlying UITextView's CALayer's `borderWidth` property
@@ -499,6 +485,7 @@ public extension LexicalViewDelegate {
 // MARK: - LexicalTextViewDelegate
 
 extension LexicalView: LexicalTextViewDelegate {
+  @available(iOS, deprecated: 17.0, message: "Use textView(_:primaryActionFor:defaultAction:) with UITextItem instead")
   func textView(_ textView: UITextView, shouldInteractWith URL: URL, in characterRange: NSRange, interaction: UITextItemInteraction) -> Bool {
     var selection: RangeSelection?
 

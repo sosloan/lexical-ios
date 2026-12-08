@@ -44,21 +44,17 @@ open class EditorHistoryPlugin: Plugin {
   }
 
   public var canUndo: Bool {
-    get {
-      guard let historyState else {
-        return false
-      }
-      return historyState.undoStackCount() > 0
+    guard let historyState else {
+      return false
     }
+    return historyState.undoStackCount() > 0
   }
 
   public var canRedo: Bool {
-    get {
-      guard let historyState else {
-        return false
-      }
-      return historyState.redoStackCount() > 0
+    guard let historyState else {
+      return false
     }
+    return historyState.redoStackCount() > 0
   }
 
   private var removeUndoListener: Editor.RemovalHandler?
@@ -74,7 +70,7 @@ open class EditorHistoryPlugin: Plugin {
     removeUndoListener = editor.registerCommand(
       type: .undo,
       listener: { [weak self] payload in
-        guard let strongSelf = self, let editorHistory = strongSelf.editorHistory else { return false }
+        guard let self, let editorHistory else { return false }
         editorHistory.applyCommand(type: .undo)
         return true
       })
@@ -82,7 +78,7 @@ open class EditorHistoryPlugin: Plugin {
     removeRedoListener = editor.registerCommand(
       type: .redo,
       listener: { [weak self] payload in
-        guard let strongSelf = self, let editorHistory = strongSelf.editorHistory else { return false }
+        guard let self, let editorHistory else { return false }
         editorHistory.applyCommand(type: .redo)
         return true
       })
@@ -90,13 +86,13 @@ open class EditorHistoryPlugin: Plugin {
     removeClearEditorListener = editor.registerCommand(
       type: .clearEditor,
       listener: { [weak self] payload in
-        guard let strongSelf = self, let editorHistory = strongSelf.editorHistory else { return false }
+        guard let self, let editorHistory else { return false }
         editorHistory.applyCommand(type: .clearEditor)
         return false
       })
 
     removeUpdateListener = editor.registerUpdateListener(listener: { [weak self] (activeEditorState, previousEditorState, dirtyNodes) in
-      guard let strongSelf = self, let editorHistory = strongSelf.editorHistory else { return }
+      guard let self, let editorHistory else { return }
 
       editorHistory.applyChange(
         editorState: activeEditorState,

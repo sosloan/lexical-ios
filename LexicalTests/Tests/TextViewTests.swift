@@ -5,11 +5,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+@testable import Lexical
 import XCTest
 
-@testable import Lexical
-
-class TextViewTests: XCTestCase {
+final class TextViewTests: XCTestCase {
 
   func testInitialise() throws {
     let view = LexicalView(editorConfig: EditorConfig(theme: Theme(), plugins: []), featureFlags: FeatureFlags())
@@ -145,7 +144,7 @@ class TextViewTests: XCTestCase {
     XCTAssertEqual(selection.focus.key, "3")
     XCTAssertEqual(selection.anchor.offset, 3)
     XCTAssertEqual(selection.focus.offset, 3)
-    XCTAssertEqual(selection.anchor.type, SelectionType.text)
+    XCTAssertEqual(selection.anchor.type, .text)
   }
 
   // Test disabled due to iOS 16 UIPasteboard restrictions. I can't figure out a workaround right now. @amyworrall
@@ -261,9 +260,9 @@ class TextViewTests: XCTestCase {
       print(nodemap)
       XCTAssertTrue((nodemap["0"] as? ParagraphNode)?.children.count == 1)
       XCTAssertTrue((nodemap["1"] as? TextNode)?.getTextPart() == "Hello worldText")
-      XCTAssertTrue((nodemap["4"] as? ParagraphNode)?.children.count == 0)
-      XCTAssertTrue((nodemap["6"] as? ParagraphNode)?.children.count == 0)
-      XCTAssertTrue((nodemap["8"] as? ParagraphNode)?.children.count == 0)
+      XCTAssertTrue((nodemap["4"] as? ParagraphNode)?.children.isEmpty ?? false)
+      XCTAssertTrue((nodemap["6"] as? ParagraphNode)?.children.isEmpty ?? false)
+      XCTAssertTrue((nodemap["8"] as? ParagraphNode)?.children.isEmpty ?? false)
       XCTAssertTrue((nodemap["10"] as? ParagraphNode)?.children.count == 1)
       XCTAssertTrue((nodemap["9"] as? TextNode)?.getTextPart() == "Text")
     }

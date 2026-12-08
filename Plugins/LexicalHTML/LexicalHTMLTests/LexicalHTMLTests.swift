@@ -6,18 +6,15 @@
  */
 
 import Foundation
-import XCTest
-
 @testable import Lexical
 @testable import LexicalHTML
+import XCTest
 
-class LexicalHTMLTests: XCTestCase {
+final class LexicalHTMLTests: XCTestCase {
 
   var lexicalView: LexicalView?
   var editor: Editor? {
-    get {
-      return lexicalView?.editor
-    }
+    return lexicalView?.editor
   }
 
   override func setUp() {

@@ -6,9 +6,8 @@
  */
 
 import Foundation
-import XCTest
-
 @testable import Lexical
+import XCTest
 
 // swiftlint:disable force_try
 

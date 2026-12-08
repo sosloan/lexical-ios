@@ -5,21 +5,18 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import XCTest
-
 @testable import Lexical
 @testable import LexicalInlineImagePlugin
+import XCTest
 
-class InlineImageTests: XCTestCase {
+final class InlineImageTests: XCTestCase {
   var view: LexicalView?
   var editor: Editor {
-    get {
-      guard let editor = view?.editor else {
-        XCTFail("Editor unexpectedly nil")
-        fatalError()
-      }
-      return editor
+    guard let editor = view?.editor else {
+      XCTFail("Editor unexpectedly nil")
+      fatalError()
     }
+    return editor
   }
 
   override func setUp() {

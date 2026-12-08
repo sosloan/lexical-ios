@@ -13,11 +13,12 @@ protocol LexicalTextViewDelegate: NSObjectProtocol {
   func textViewDidBeginEditing(textView: TextView)
   func textViewDidEndEditing(textView: TextView)
   func textViewShouldChangeText(_ textView: UITextView, range: NSRange, replacementText text: String) -> Bool
+  @available(iOS, deprecated: 17.0, message: "Use textView(_:primaryActionFor:defaultAction:) with UITextItem instead")
   func textView(_ textView: UITextView, shouldInteractWith URL: URL, in characterRange: NSRange, interaction: UITextItemInteraction) -> Bool
 }
 
 /// Lexical's subclass of UITextView. Note that using this can be dangerous, if you make changes that Lexical does not expect.
-@objc public class TextView: UITextView {
+@objc public final class TextView: UITextView {
   let editor: Editor
 
   internal let pasteboard = UIPasteboard.general
@@ -392,7 +393,7 @@ protocol LexicalTextViewDelegate: NSObjectProtocol {
   }
 }
 
-private class TextViewDelegate: NSObject, UITextViewDelegate {
+private final class TextViewDelegate: NSObject, UITextViewDelegate {
   public func textViewDidChangeSelection(_ textView: UITextView) {
     guard let textView = textView as? TextView else { return }
 
@@ -430,6 +431,7 @@ private class TextViewDelegate: NSObject, UITextViewDelegate {
     textView.lexicalDelegate?.textViewDidEndEditing(textView: textView)
   }
 
+  @available(iOS, deprecated: 17.0, message: "Use textView(_:primaryActionFor:defaultAction:) with UITextItem instead")
   public func textView(_ textView: UITextView, shouldInteractWith URL: URL, in characterRange: NSRange, interaction: UITextItemInteraction) -> Bool {
     guard let textView = textView as? TextView else { return false }
 

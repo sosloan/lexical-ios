@@ -5,11 +5,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+@testable import Lexical
 import XCTest
 
-@testable import Lexical
-
-class RangeCacheTests: XCTestCase {
+final class RangeCacheTests: XCTestCase {
 
   func testSearchRangeCacheForPoints() throws {
     let view = LexicalView(editorConfig: EditorConfig(theme: Theme(), plugins: []), featureFlags: FeatureFlags())

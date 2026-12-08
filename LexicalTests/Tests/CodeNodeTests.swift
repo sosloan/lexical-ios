@@ -5,16 +5,13 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+@testable import Lexical
 import XCTest
 
-@testable import Lexical
-
-class CodeNodeTests: XCTestCase {
+final class CodeNodeTests: XCTestCase {
   var view: LexicalView?
   var editor: Editor? {
-    get {
-      return view?.editor
-    }
+    return view?.editor
   }
 
   override func setUp() {

@@ -5,11 +5,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+@testable import Lexical
 import XCTest
 
-@testable import Lexical
-
-class SelectionUtilsTests: XCTestCase {
+final class SelectionUtilsTests: XCTestCase {
   func testCreatePoint() throws {
     let view = LexicalView(editorConfig: EditorConfig(theme: Theme(), plugins: []), featureFlags: FeatureFlags())
     let editor = view.editor

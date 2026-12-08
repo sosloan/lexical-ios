@@ -5,11 +5,10 @@
  * LICENSE file in the root directory of this source tree.
  */
 
+@testable import Lexical
 import XCTest
 
-@testable import Lexical
-
-class TestPlugin: Lexical.Plugin {
+final class TestPlugin: Lexical.Plugin {
   internal var listenerCount: Int = 0
 
   func setUp(editor: Editor) {
@@ -22,7 +21,7 @@ class TestPlugin: Lexical.Plugin {
   }
 }
 
-class PluginTests: XCTestCase {
+final class PluginTests: XCTestCase {
 
   func testPluginListener() throws {
 
